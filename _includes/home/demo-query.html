@@ -1,0 +1,15 @@
+<div class="demo">
+    <svg class="query" viewBox="0 0 232 168" role="img" aria-label="A question goes through finding tables, writing SQL, a safety check and a run, and comes out as evidence. A failed run is repaired and goes back to writing SQL.">
+        <path d="M104 31H128"/><path d="M174 48V67"/><path d="M128 84H104"/><path d="M58 101V120"/><path d="M104 137H128"/>
+        <path class="back" d="M90 120C90 107 140 114 140 101"/><text class="note" x="148" y="114">Repair</text>
+        <circle r="5"/>
+        <g data-node="question"><rect x="12" y="14" width="92" height="34" rx="6"/><text x="58" y="35.5">Question</text></g>
+        <g data-node="tables"><rect x="128" y="14" width="92" height="34" rx="6"/><text x="174" y="35.5">Find tables</text></g>
+        <g data-node="write"><rect x="128" y="67" width="92" height="34" rx="6"/><text x="174" y="88.5">Write SQL</text></g>
+        <g data-node="check"><rect x="12" y="67" width="92" height="34" rx="6"/><text x="58" y="88.5">Safety check</text></g>
+        <g data-node="run"><rect x="12" y="120" width="92" height="34" rx="6"/><text x="58" y="141.5">Run</text></g>
+        <g data-node="evidence"><rect x="128" y="120" width="92" height="34" rx="6"/><text x="174" y="141.5">Evidence</text></g>
+    </svg>
+    <p class="ask"><button type="button" data-route="easy">Easy question</button><button type="button" data-route="hard">Hard question</button></p>
+    <p class="trace">A failed query is repaired and run again</p>
+</div>

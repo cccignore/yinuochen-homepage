@@ -24,8 +24,8 @@ GRID_LEFT = 0
 GRID_TOP = 14
 RIGHT_PADDING = 0
 HEIGHT = GRID_TOP + 7 * CELL_STEP - (CELL_STEP - CELL_SIZE)
-PALETTE = ["#e2e5e8", "#bcc3ca", "#858e98", "#454d56", "#c2410c"]
-TEXT_COLOR = "#59616a"
+PALETTE = ["#dfe8f6", "#b3ccf4", "#74a2ec", "#2f6bdc", "#0b3a86"]
+TEXT_COLOR = "#4d5f7f"
 
 
 def first_visible_month(today: date) -> date:
@@ -226,6 +226,7 @@ def main() -> int:
             {
                 "fetched_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
                 "source": "authenticated_repository_commits",
+                "since": period_start.isoformat(),
                 "total_commits": sum(counts.values()),
                 "active_days": sum(value > 0 for value in counts.values()),
                 "repositories_scanned": len(repositories),

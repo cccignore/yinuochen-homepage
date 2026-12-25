@@ -12,8 +12,8 @@
     </figure>
     <div>
         <h3><a href="{{ main_link }}" target="_blank" rel="noopener">{{ paper.title | replace: ": A ", ": A&nbsp;" | replace: "-", "-&#8288;" }}</a></h3>
-        <p class="venue small">{{ paper.authors | join: ", " }}<br>{{ paper.pub | escape }}<br><b>{{ paper.status }}</b></p>
-        <p class="abstract small soft">{{ paper.abstract }}</p>
-        <p class="links small">{% for link in paper.links %}<a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>{% endfor %}</p>
+        <p class="venue">{{ paper.authors | join: ", " }}. {{ paper.pub | escape }}</p>
+        <p class="soft">{{ paper.abstract }}</p>
+        <p class="links"><b>{{ paper.status }}</b>{% for link in paper.links %}<a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>{% endfor %}</p>
     </div>
 </article>

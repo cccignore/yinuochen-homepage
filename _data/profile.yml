@@ -7,9 +7,9 @@ description: "Yinuo Chen works on embodied AI and agentic robotics."
 tagline: "Embodied AI and agentic robotics."
 
 positions:
-  - logo: /assets/images/badges/HKUST.webp
+  - logo: /assets/images/badges/pairs-lab.png
     name: >-
-      Research Assistant, <a href="https://toytiny.github.io/group/" target="_blank" rel="noopener">PAIRS Lab</a>
+      Research Assistant, <a href="https://pairslab.github.io/" target="_blank" rel="noopener">PAIRS Lab</a>
       at <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener">HKUST(GZ)</a>
   - logo: /assets/images/badges/SCUT.png
     name: >-
@@ -50,6 +50,7 @@ education:
 experience:
   - name: HKUST(GZ)
     logo: /assets/images/badges/HKUST.webp
+    lab: {name: PAIRS Lab, logo: /assets/images/badges/pairs-lab.png, url: "https://pairslab.github.io/"}
     dept: Embodied Intelligence & Physical Intelligent Systems
     position: Research Assistant
     date: May 2026 – Present

@@ -1,8 +1,9 @@
-# The homepage shows the projects with `featured: true`, in this order: title, organization, role, period, summary, and
-# steps if there are any. The other fields are only used by projects.html, which is not published.
+# The homepage shows the projects with `featured: true`, in this order: title, organization, role, period, summary,
+# and a demo (arm or query, see _includes/home). The other fields are only used by projects.html, which is not published.
 - title: Agentic Robotic Systems
   slug: physical-intelligence
   featured: true
+  demo: arm
   organization: PAIRS Lab, HKUST(GZ)
   role: Research Assistant
   period: May 2026 – Present
@@ -18,6 +19,7 @@
 - title: Trustworthy Data Analyst Agent
   slug: data-analyst-agent
   featured: true
+  demo: query
   organization: ByteDance Lark AI Product Innovation Competition
   role: Core Member
   period: 2026
@@ -25,7 +27,6 @@
   summary: >-
     An agent that answers business questions by writing SQL, and shows the
     evidence behind each answer and every repair it made.
-  steps: [Question, Find tables, Write SQL, Safety check, Run, Repair, Evidence]
   highlights:
     - Designed a ReAct pipeline covering intent parsing, metadata retrieval, SQL generation, safety checks, sandbox execution, and auto-repair.
     - Led the metadata-first strategy, SQL risk scoring, and Evidence Pack module.

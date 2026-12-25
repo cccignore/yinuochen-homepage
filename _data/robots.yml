@@ -9,8 +9,14 @@ g1:
 
 sort:
   label: A simulated robot arm sorting coloured blocks. Drag a block, or click the table to scatter them.
-  note: Drag a block, or <span class="click">click</span><span class="tap">tap</span> to scatter them.
+  note: Drag a block
 
 sketch:
   label: A simulated robot arm that draws on the table and follows your pointer.
-  note: Move over the table and it draws with you.
+  note: Draw with it
+
+# The arm next to the robotics project. The names on the left are known to robots.js; the words on the right can be changed.
+stack:
+  label: A simulated robot arm that takes tasks from the buttons below. Drag a block while it works and it plans again.
+  tasks: {stack: Stack, line: Line up, swap: Swap ends}
+  steps: {look: Look, plan: Plan, pick: Pick, place: Place, check: Check}

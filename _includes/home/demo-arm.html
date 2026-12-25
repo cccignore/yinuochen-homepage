@@ -1,0 +1,5 @@
+<div class="demo">
+    <div class="arm" data-robot="stack"><canvas aria-label="{{ site.data.robots.stack.label }}"></canvas></div>
+    <p class="ask">{% for task in site.data.robots.stack.tasks %}<button type="button" data-task="{{ task[0] }}">{{ task[1] }}</button>{% endfor %}</p>
+    <ol class="trace" aria-label="What the arm is doing">{% for step in site.data.robots.stack.steps %}<li data-step="{{ step[0] }}"><span>{{ step[1] }}</span></li>{% endfor %}</ol>
+</div>

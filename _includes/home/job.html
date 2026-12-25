@@ -1,7 +1,11 @@
 {%- assign item = include.item -%}
 <div class="job">
-    <img src="{{ item.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
-    <div><h4>{{ item.name }} <span class="date">{{ item.date }}</span></h4><p class="small">{{ item.position | escape }}</p><p class="small soft">{{ item.dept | escape }}</p></div>
+    <div class="logos"><img src="{{ item.logo | relative_url }}" alt="" width="38" height="32" loading="lazy">{% if item.lab %}<img src="{{ item.lab.logo | relative_url }}" alt="" width="38" height="18" loading="lazy">{% endif %}</div>
+    <div>
+        <h4>{{ item.name }} <span class="date">{{ item.date }}</span></h4>
+        <p>{{ item.position | escape }}{% if item.lab %}, <a href="{{ item.lab.url }}" target="_blank" rel="noopener">{{ item.lab.name }}</a>{% endif %}</p>
+        <p class="soft">{{ item.dept | escape }}</p>
+    </div>
     {%- if item.robot %}
     <div class="{{ item.robot }}" data-robot="{{ item.robot }}" data-ppm="76"><canvas aria-label="{{ site.data.robots[item.robot].label }}"></canvas></div>
     {%- endif %}

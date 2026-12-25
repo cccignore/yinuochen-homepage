@@ -10,25 +10,24 @@ title: Home
         {%- if show.show_selected_publications %}<li><a href="#publications">Publications</a></li>{% endif -%}
         {%- if show.show_projects %}<li><a href="#projects">Projects</a></li>{% endif -%}
         {%- if show.show_experience %}<li><a href="#experience">Experience</a></li>{% endif -%}
-        {%- if show.show_skills %}<li><a href="#skills">Skills</a></li>{% endif -%}
     </ul>
 </nav></header>
 
 <main class="wrap" id="top">
     <section>
         <div class="hero">
-            <img class="portrait" src="{{ me.portrait_url | relative_url }}" alt="{{ me.primary_name }}" width="176" height="235" fetchpriority="high">
             <div>
                 <h1>{{ me.primary_name }} <span lang="zh">{{ me.secondary_name }}</span></h1>
-                <p class="roles">{% for position in me.positions %}{{ position.name }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+                <ul class="roles">{% for position in me.positions %}<li><img src="{{ position.logo | relative_url }}" alt="" width="32" height="20"><span>{{ position.name }}</span></li>{% endfor %}</ul>
                 <div class="bio">{{ me.short_bio }}</div>
-                <p class="reach"><a href="mailto:{{ me.email }}">{{ me.email }}</a><a href="https://github.com/{{ me.github }}" target="_blank" rel="noopener">GitHub</a></p>
             </div>
+            <div class="portrait"><img src="{{ me.portrait_url | relative_url }}" alt="{{ me.primary_name }}" width="150" height="200" fetchpriority="high"></div>
         </div>
         <div class="ledge ledge-hero">
-            <div class="dog" data-robot="go1" data-ppm="136"><canvas aria-label="{{ site.data.robots.go1.label }}"></canvas></div>
+            <p class="reach"><a href="mailto:{{ me.email }}">{{ me.email }}</a><a href="https://github.com/{{ me.github }}" target="_blank" rel="noopener">GitHub</a></p>
+            <div class="dog" data-robot="go1" data-ppm="116"><canvas aria-label="{{ site.data.robots.go1.label }}"></canvas></div>
         </div>
-        <p class="under small soft hero-note">{{ site.data.robots.go1.note }}</p>
+        <p class="hero-note">{{ site.data.robots.go1.note }}</p>
     </section>
 
     {% if show.show_selected_publications %}
@@ -46,10 +45,12 @@ title: Home
             {% assign projects = site.data.projects | where: "featured", true %}
             {% for project in projects %}
             <article class="project">
-                <h3>{{ project.title }}</h3>
-                <p class="meta small soft">{{ project.organization }}<br>{{ project.role }}, {{ project.period }}</p>
-                <p class="small">{{ project.summary }}</p>
-                {% if project.steps %}<ol class="flow" aria-label="How it works">{% for step in project.steps %}<li style="--i:{{ forloop.index0 }}">{{ step }}</li>{% endfor %}</ol>{% endif %}
+                {% if project.demo == "arm" %}{% include home/demo-arm.html %}{% elsif project.demo == "query" %}{% include home/demo-query.html %}{% endif %}
+                <div>
+                    <h3>{{ project.title }}</h3>
+                    <p class="soft">{{ project.organization }}<br>{{ project.role }}, {{ project.period }}</p>
+                    <p>{{ project.summary }}</p>
+                </div>
             </article>
             {% endfor %}
         </div>
@@ -59,44 +60,43 @@ title: Home
     {% if show.show_experience %}
     <section class="section" id="experience">
         <div class="ledge"><h2>Experience</h2></div>
-        <dl class="rows">
-            <dt>Work</dt>
-            <dd>{% for item in me.experience %}{% include home/job.html item=item %}{% endfor %}</dd>
-            <dt>Education</dt>
-            <dd>{% for item in me.education %}{% include home/job.html item=item %}{% endfor %}</dd>
-            <dt>Honors</dt>
-            <dd><ul class="honors small">
-                {% for award in me.awards %}<li>{{ award.name | escape }}<span class="date">{{ award.date }}</span></li>
-                {% endfor %}
-            </ul></dd>
-        </dl>
-    </section>
-    {% endif %}
-
-    {% if show.show_skills %}
-    <section class="section" id="skills">
-        <div class="ledge"><h2>Skills</h2></div>
-        <dl class="rows plain">
-            {% for group in site.data.skills %}<dt>{{ group.category | escape }}</dt><dd>{{ group.items | join: ", " }}</dd>
-            {% endfor %}
-        </dl>
-    </section>
-    {% endif %}
-
-    {% if site.data.github_contributions %}
-    {% assign code = site.data.github_contributions %}
-    <section class="section" id="code">
-        <div class="ledge"><h2>Code</h2></div>
-        <div class="calendar">
-            <p class="small soft">{{ code.total_commits }} commits on <br>{{ code.active_days }} days, updated <br>{{ code.fetched_at | date: "%b %-d, %Y" }}</p>
-            <img src="{{ '/assets/images/github-contributions.svg' | relative_url }}" alt="Calendar of commits over the last months" width="370" height="96" loading="lazy">
+        <div class="trio">
+            <div>
+                <h3>Work</h3>
+                {% for item in me.experience %}{% include home/job.html item=item %}{% endfor %}
+            </div>
+            <div>
+                <h3>Education</h3>
+                {% for item in me.education %}{% include home/job.html item=item %}{% endfor %}
+                <h3>Honors</h3>
+                <ul class="honors">
+                    {% for award in me.awards %}<li>{{ award.name | escape }} <span class="date">{{ award.date }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% if show.show_skills %}
+            <div>
+                <div>
+                    <h3>Skills</h3>
+                    <dl class="skills">{% for group in site.data.skills %}<dt>{{ group.category | escape }}</dt><dd>{{ group.items | join: ", " }}</dd>{% endfor %}</dl>
+                </div>
+                {% assign code = site.data.github_contributions %}
+                {% if code %}
+                <div>
+                    <h3>Code</h3>
+                    <p>{{ code.total_commits }} commits on {{ code.active_days }} days since {{ code.since | date: "%B %Y" }}</p>
+                    <img class="calendar" src="{{ '/assets/images/github-contributions.svg' | relative_url }}" alt="Calendar of commits, updated {{ code.fetched_at | date: "%b %-d, %Y" }}" width="418" height="96" loading="lazy">
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
         </div>
     </section>
     {% endif %}
 
     <footer class="foot">
         <div class="ledge"></div>
-        <div class="foot-text small soft">
+        <div class="foot-text">
             <p>The robots are simulated live in your browser with MuJoCo. Push one over and it gets up. <a href="{{ '/assets/robots/THIRD_PARTY.txt' | relative_url }}">Credits</a></p>
             <p>&copy; {{ "now" | date: "%Y" }} {{ me.primary_name }}</p>
         </div>

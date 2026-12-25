@@ -3,21 +3,25 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.data.profile.primary_name }}</title>
+    <title>{% if page.url != "/" %}{{ page.title }} - {% endif %}{{ site.data.profile.primary_name }}</title>
     <meta name="description" content="{{ site.data.profile.description }}">
     <meta property="og:title" content="{{ site.data.profile.primary_name }}">
     <meta property="og:description" content="{{ site.data.profile.tagline }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:image" content="{{ '/assets/images/social-card.png' | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/images/social-card.jpg' | absolute_url }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#f4f5f6">
+    <meta name="theme-color" content="#f5f8fe">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ site.data.profile.secondary_name | url_encode }}&display=swap">
+    <!-- media="print" keeps the fonts from holding up the page; until they arrive the text uses a fallback of the same width -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ site.data.profile.secondary_name | url_encode }}&display=swap">
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/icon.svg' | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/icon-180.png' | relative_url }}">
     <link rel="modulepreload" href="{{ '/assets/robots/robots.js' | relative_url }}">
+    <link rel="preload" as="fetch" crossorigin href="{{ '/assets/robots/mujoco.wasm' | relative_url }}">
 </head>
 <body>
 {{ content }}

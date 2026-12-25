@@ -1,7 +1,13 @@
 ---
-layout: prompt
-title: 404 - Page Not Found
+layout: home
+title: Page not found
+permalink: /404.html
 ---
-<h1 class="mt-5">404</h1>
-<p class="lead">The requested page could not be found.</p>
-<p><a href="{{ '/' | relative_url }}">Go home</a></p>
+<main class="wrap lost">
+    <h1>Page not found</h1>
+    <p>The dog has looked everywhere. Go back to <a href="{{ '/' | relative_url }}">the homepage</a>.</p>
+    <div class="ledge ledge-hero">
+        <div class="dog" data-robot="go1" data-ppm="116"><canvas aria-label="{{ site.data.robots.go1.label }}"></canvas></div>
+    </div>
+    <p class="hero-note">{{ site.data.robots.go1.note }}</p>
+</main>

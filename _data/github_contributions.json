@@ -1,7 +1,8 @@
 {
-  "fetched_at": "2026-09-01T14:25:49.308816Z",
+  "fetched_at": "2026-12-25T06:12:01.032679Z",
   "source": "authenticated_repository_commits",
-  "total_commits": 578,
-  "active_days": 103,
-  "repositories_scanned": 40
+  "since": "2026-05-01",
+  "total_commits": 1063,
+  "active_days": 166,
+  "repositories_scanned": 69
 }
