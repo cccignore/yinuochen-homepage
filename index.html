@@ -20,11 +20,11 @@ title: Home
                 <h1>{{ me.primary_name }} <span lang="zh">{{ me.secondary_name }}</span></h1>
                 <ul class="roles">{% for position in me.positions %}<li><img src="{{ position.logo | relative_url }}" alt="" width="32" height="20"><span>{{ position.name }}</span></li>{% endfor %}</ul>
                 <div class="bio">{{ me.short_bio }}</div>
+                <p class="reach"><a href="mailto:{{ me.email }}">{{ me.email }}</a><a href="https://github.com/{{ me.github }}" target="_blank" rel="noopener">GitHub</a></p>
             </div>
-            <div class="portrait"><img src="{{ me.portrait_url | relative_url }}" alt="{{ me.primary_name }}" width="150" height="200" fetchpriority="high"></div>
+            <div class="portrait"><img src="{{ me.portrait_url | relative_url }}" alt="{{ me.primary_name }}" width="164" height="219" fetchpriority="high"></div>
         </div>
         <div class="ledge ledge-hero">
-            <p class="reach"><a href="mailto:{{ me.email }}">{{ me.email }}</a><a href="https://github.com/{{ me.github }}" target="_blank" rel="noopener">GitHub</a></p>
             <div class="dog" data-robot="go1" data-ppm="116"><canvas aria-label="{{ site.data.robots.go1.label }}"></canvas></div>
         </div>
         <p class="hero-note">{{ site.data.robots.go1.note }}</p>
@@ -40,7 +40,9 @@ title: Home
 
     {% if show.show_projects %}
     <section class="section" id="projects">
-        <div class="ledge"><h2>Projects</h2></div>
+        <div class="ledge"><h2>Projects</h2>
+            <div class="hand" data-robot="hand" data-ppm="100"><canvas aria-label="{{ site.data.robots.hand.label }}"></canvas></div>
+        </div>
         <div class="pair">
             {% assign projects = site.data.projects | where: "featured", true %}
             {% for project in projects %}
@@ -93,12 +95,13 @@ title: Home
         </div>
     </section>
     {% endif %}
-
-    <footer class="foot">
-        <div class="ledge"></div>
-        <div class="foot-text">
-            <p>The robots are simulated live in your browser with MuJoCo. Push one over and it gets up. <a href="{{ '/assets/robots/THIRD_PARTY.txt' | relative_url }}">Credits</a></p>
-            <p>&copy; {{ "now" | date: "%Y" }} {{ me.primary_name }}</p>
-        </div>
-    </footer>
 </main>
+
+<footer class="foot">
+    <p class="foot-note">{{ site.data.robots.rov.note }}</p>
+    <div class="sea" data-robot="rov"><canvas aria-label="{{ site.data.robots.rov.label }}"></canvas></div>
+    <div class="foot-text">
+        <p>The robots are simulated live in your browser. Push one over and it gets up. <a href="{{ '/assets/robots/THIRD_PARTY.txt' | relative_url }}">Credits</a></p>
+        <p>&copy; {{ "now" | date: "%Y" }} {{ me.primary_name }}</p>
+    </div>
+</footer>

@@ -2,7 +2,7 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const load = () => import('../robots/robots.js'), base = new URL('../robots/', import.meta.url).href;
 
-for (const el of $$('.arm, .g1')) {
+for (const el of $$('.arm, .g1, .hand, .sea')) {
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return; io.disconnect();
     try { (window.__bots ??= {})[el.dataset.robot] = await (await load()).mount(el, { base }); }
@@ -39,8 +39,11 @@ for (const el of $$('.query')) {
 const bar = $('.bar'), links = $$('.bar li a'), sections = links.map((a) => $(a.hash));
 if (bar) new IntersectionObserver(([e]) => bar.classList.toggle('past', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe($('h1'));
 
+// ---- the lines draw themselves the first time they are seen ----
+if (!still) for (const l of $$('.ledge')) { l.classList.add('undrawn'); new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); l.classList.remove('undrawn'); } }, { rootMargin: '0px 0px -8%' }).observe(l); }
+
 // ---- the dog ----
-const ledges = $$('.ledge'), dog = $('.dog'); let bot = null, timer = 0;
+const ledges = $$('.ledge').filter((l) => !$('.hand', l)), dog = $('.dog'); let bot = null, timer = 0;
 /** The line the reader is at: the last one above the middle of the window, or the first one that is visible. */
 const current = () => {
   if (scrollY < 40) return ledges[0];
@@ -50,8 +53,9 @@ const current = () => {
 };
 const follow = () => { const to = current(); if (bot && to && to !== dog.parentElement) bot.perch(to); };
 const mark = () => {
-  let k = -1; sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
+  let k = -1; if (scrollY > 40) sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
   links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  const list = $('.bar ul'); if (!list) return; list.toggleAttribute('data-on', k >= 0); if (k >= 0) { list.style.setProperty('--x', `${links[k].offsetLeft}px`); list.style.setProperty('--w', links[k].offsetWidth); }
 };
 addEventListener('scroll', () => { mark(); clearTimeout(timer); timer = setTimeout(follow, 140); }, { passive: true });
 mark();

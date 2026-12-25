@@ -22,19 +22,9 @@ github: cccignore
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    My research is in embodied AI, mainly agents that control robot arms. I want
-    to understand how models, tools, memory, and execution feedback together make
-    a robot reliable, and when a skill learned on one task can be reused on another.
-  </p>
-  <p>
-    Two of my papers have been accepted at
-    <a href="https://2026.ieee-iros.org/" target="_blank" rel="noopener">IROS 2026</a> workshops.
-    <a href="https://openreview.net/forum?id=ssQpL5dsv6" target="_blank" rel="noopener">ActionProbe</a>
-    tests whether a robot video world model's response to actions matches what
-    really happens, and
-    <a href="https://openreview.net/forum?id=QIch6pZDo8" target="_blank" rel="noopener">The Computational Handoff</a>
-    checks whether a robot policy can be reset cleanly between tasks. I also build
-    AI applications, including AI video production at ByFusion.
+    I work on embodied AI and agentic robotics. I want robots that act reliably in
+    the real world and build on what they have already learned. I also build AI
+    applications.
   </p>
 
 portrait_url: /assets/images/photos/yinuo-chen-portrait.jpg

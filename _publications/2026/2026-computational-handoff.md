@@ -3,7 +3,7 @@ title: "The Computational Handoff: A Pre-Rollout Test of Observation-Buffer Rese
 date: 2026-09-18 00:00:00 +0800
 selected: true
 status: Accepted, poster
-robot: sort
+robot: pair
 pub: "IROS 2026 Workshop on Full-Shift Robot Co-Workers: Active Perception and Interaction for Human Environments"
 pub_last: ' <span class="badge badge-pill badge-publication badge-success">Accepted Poster</span>'
 abstract: >-

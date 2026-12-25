@@ -1,7 +1,7 @@
 /* A dense page in the blues of a blueprint. Every section title sits on a line, and that line is the floor the robots stand on. */
 :root {
   --bg: #f5f8fe; --ink: #0b1c3d; --soft: #4d5f7f; --hair: #d3dff2; --blue: #1267dc; --deep: #073566; --warm: #d9480f;
-  --panel: linear-gradient(165deg, #dbe7fb, #eef4fe 70%); --line: linear-gradient(90deg, #073566, #1267dc 45%, #62bdff);
+  --panel: linear-gradient(rgb(18 103 220 / .07) 1px, transparent 1px) 0 -1px / 20px 20px, linear-gradient(90deg, rgb(18 103 220 / .07) 1px, transparent 1px) -1px 0 / 20px 20px, linear-gradient(165deg, #d6e4fb, #eef4fe 75%); --line: linear-gradient(90deg, #073566, #1267dc 45%, #62bdff);
   --col: 1120px; --pad: 28px; color-scheme: light;
 }
 @font-face { font-family: "Instrument Sans Fallback"; src: local("Arial"); size-adjust: 102.4%; ascent-override: 94.8%; descent-override: 24.4%; line-gap-override: 0%; } /* shown until the web font arrives */
@@ -32,47 +32,56 @@ a:hover { color: var(--deep); text-decoration: underline; text-underline-offset:
 .bar.past .bar-name { opacity: 1; transform: none; visibility: visible; }
 .bar ul { display: flex; gap: 26px; margin-left: auto; }
 .bar li a { padding: 8px 0; }
+.bar ul { position: relative; }
+.bar ul::after { content: ""; position: absolute; left: 0; bottom: 2px; width: 1px; height: 2px; background: var(--blue); transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transform-origin: left; opacity: 0; transition: transform .35s cubic-bezier(.3, .7, .2, 1), opacity .2s; }
+.bar ul[data-on]::after { opacity: 1; }
 .bar li a:hover, .bar li a[aria-current] { color: var(--blue); text-decoration: none; }
 
 /* ---- first screen ---- */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 150px; column-gap: 48px; padding-top: 16px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 164px; column-gap: 48px; padding-top: 14px; }
+.hero > div:first-child { display: flex; flex-direction: column; }
 .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; margin-left: -.03em; }
 .hero h1 span { font-size: .46em; letter-spacing: .04em; font-weight: 400; color: var(--soft); margin-left: .4em; white-space: nowrap; }
 .roles { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 12px; font-size: 15.5px; }
 .roles li { display: flex; gap: 8px; }
 .roles img { width: 32px; height: 20px; margin-top: 2px; object-fit: contain; }
-.bio { display: grid; gap: .6em; margin-top: 14px; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
-.portrait { width: 150px; height: 200px; border-radius: 10px; background: linear-gradient(170deg, #cfdffa, #f1f6ff); overflow: hidden; isolation: isolate; }
+.bio { max-width: 760px; margin-top: 13px; font-size: 17.5px; line-height: 1.5; text-wrap: pretty; }
+.portrait { align-self: end; width: 164px; height: 219px; border-radius: 10px 10px 0 0; background: linear-gradient(170deg, #cfdffa, #f1f6ff); overflow: hidden; isolation: isolate; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; } /* its white backdrop takes the colour of the frame */
 
 /* ---- the lines the robots walk on ---- */
 .ledge { position: relative; }
-.ledge::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--line); }
+.ledge::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--line); transform-origin: left; transition: transform 1s cubic-bezier(.3, .7, .2, 1); }
+.ledge.undrawn::after { transform: scaleX(0); }
 .ledge h2 { font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; padding-bottom: 9px; }
 .section { padding-top: 30px; }
-.ledge-hero { height: 66px; }
-.reach { position: absolute; left: 0; bottom: 12px; display: flex; gap: 24px; font-size: 15.5px; }
+.reach { display: flex; gap: 24px; margin-top: auto; padding: 14px 0 13px; font-size: 15.5px; }
 .dog { position: absolute; right: 0; bottom: -13px; left: 200px; height: 104px; opacity: 0; transition: opacity .3s; -webkit-mask: linear-gradient(90deg, transparent, #000 48px calc(100% - 48px), transparent); mask: linear-gradient(90deg, transparent, #000 48px calc(100% - 48px), transparent); }
 .dog[data-ready] { opacity: 1; }
 .dog[data-away] { opacity: 0; }
-.ledge-hero .dog { left: 300px; }
-.dog canvas, .g1 canvas { width: 100%; height: 100%; touch-action: pan-y; }
+.ledge-hero .dog { left: 290px; right: 176px; } /* between the links and the portrait, which stands on the same line */
+.hand { position: absolute; right: 0; bottom: -13px; left: 58%; height: 140px; opacity: 0; transition: opacity .5s; -webkit-mask: linear-gradient(90deg, transparent, #000 40px); mask: linear-gradient(90deg, transparent, #000 40px); }
+.hand[data-ready] { opacity: 1; }
+.dog canvas, .g1 canvas, .hand canvas { width: 100%; height: 100%; touch-action: pan-y; }
 .hero-note { position: absolute; right: max(var(--pad), 50% - var(--col) / 2); padding-top: 8px; font-size: 13px; color: var(--soft); }
 .tap { display: none; }
 @media (pointer: coarse) { .tap { display: inline; } .click { display: none; } }
 
 /* ---- publications ---- */
-.paper { display: grid; grid-template-columns: 212px minmax(0, 1fr); column-gap: 24px; align-items: center; padding: 14px 0; }
+.paper { display: grid; grid-template-columns: 252px minmax(0, 1fr); column-gap: 26px; align-items: center; padding: 14px 0; }
 .paper + .paper { border-top: 1px solid var(--hair); }
 .paper h3, .project h3 { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
 .paper h3 a { color: inherit; }
 .paper h3 a:hover { color: var(--blue); text-decoration: none; }
 .paper p { margin-top: 5px; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.links a { position: relative; z-index: 1; } /* above the canvas of the robot on the next line */
 .links b { font-weight: 500; font-size: 13px; line-height: 1.4; padding: 2px 9px; border-radius: 5px; color: #fff; background: linear-gradient(90deg, #073566, #1267dc); }
 .play { position: relative; }
-.play figcaption { position: absolute; left: 10px; top: 7px; font-size: 12.5px; color: var(--soft); pointer-events: none; }
-.arm, .query { width: 100%; height: 138px; border-radius: 8px; background: var(--panel); overflow: hidden; }
+.play figcaption { position: absolute; inset: auto 10px 6px; display: flex; gap: 12px; font-size: 12.5px; line-height: 1.4; color: var(--soft); white-space: nowrap; pointer-events: none; }
+.play figcaption span:last-child { margin-left: auto; }
+.play [data-readout] { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.arm, .query { width: 100%; height: 160px; border-radius: 8px; background: var(--panel); overflow: hidden; }
 .arm canvas { width: 100%; height: 100%; opacity: 0; transition: opacity .5s; touch-action: pan-y; }
 .arm[data-ready] canvas { opacity: 1; }
 .arm img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
@@ -122,11 +131,20 @@ a:hover { color: var(--deep); text-decoration: underline; text-underline-offset:
 .trio h3 + p { padding-top: 5px; }
 .calendar { width: 100%; height: auto; margin-top: 8px; }
 
-.foot { padding: 0 0 28px; }
-.foot .ledge { height: 62px; }
-.foot-text { display: flex; flex-wrap: wrap; gap: 4px 40px; justify-content: space-between; margin-top: 12px; font-size: 13.5px; color: var(--soft); }
+/* ---- the last line is the surface of the water: --level from the top of the canvas, and the text lies on the ground ---- */
+.foot { --level: 56px; --floor: 52px; --sea-top: #8ec5ff; --sea-mid: #1a6fe0; --sea-low: #062a5e; position: relative; height: 262px; margin-top: 14px; }
+.foot::before { content: ""; position: absolute; inset: var(--level) 0 0; background: linear-gradient(var(--sea-top), var(--sea-mid) 42%, var(--sea-low)); }
+.foot:has(.sea[data-ready])::before { display: none; }
+.sea, .sea canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.foot-note, .foot-text { position: absolute; z-index: 1; left: max(var(--pad), 50% - var(--col) / 2); right: max(var(--pad), 50% - var(--col) / 2); font-size: 13px; pointer-events: none; }
+.foot-note { top: 24px; text-align: right; color: var(--soft); }
+.foot:not(:has(.sea[data-ready])) .foot-note { visibility: hidden; }
+.foot-text { bottom: 16px; display: flex; flex-wrap: wrap; gap: 2px 40px; justify-content: space-between; font-size: 13.5px; color: #d3e5ff; }
+.foot-text a { color: #fff; pointer-events: auto; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 
 .lost h1 { padding-top: 18vh; font-size: 46px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; }
+.lost .ledge-hero { height: 66px; }
+.lost .dog.dog { right: 0; }
 .lost h1 + p { margin-top: 12px; font-size: 16px; }
 
 @media (max-width: 1080px) {
@@ -144,17 +162,19 @@ a:hover { color: var(--deep); text-decoration: underline; text-underline-offset:
   .hero { grid-template-columns: minmax(0, 1fr) 96px; grid-template-rows: auto 1fr auto; column-gap: 16px; padding-top: 12px; }
   .hero h1 { font-size: 38px; }
   .hero h1 span { display: block; margin: .4em 0 0 .1em; }
-  .portrait { grid-area: 1 / 2 / 3 / 3; width: 96px; height: 128px; }
+  .portrait { grid-area: 1 / 2 / 3 / 3; align-self: start; width: 96px; height: 128px; border-radius: 10px; }
   .hero > div:first-child { display: contents; }
   .roles { display: grid; align-content: start; gap: 6px; font-size: 14.5px; }
   .roles img { flex: none; width: 24px; }
-  .bio { grid-column: 1 / -1; font-size: 15px; }
-  .ledge-hero .dog { left: 190px; }
-  .reach { display: grid; gap: 2px; bottom: 10px; font-size: 14.5px; }
-  .dog { left: 130px; }
+  .bio, .reach { grid-column: 1 / -1; }
+  .bio { font-size: 16px; }
+  .ledge-hero .dog { left: 190px; right: 0; }
+  .reach { display: grid; gap: 2px; padding: 10px 0; font-size: 14.5px; }
+  .dog, .hand { left: 130px; }
+  .foot { --floor: 76px; height: 280px; }
   .paper { display: block; padding: 16px 0 18px; }
   .paper .play { margin-bottom: 12px; }
-  .paper .arm { height: 138px; }
+  .paper .arm { height: 168px; }
   .links { gap: 4px 12px; font-size: 13.5px; }
   .links b { font-size: 12px; padding: 2px 7px; }
   .project { display: block; }

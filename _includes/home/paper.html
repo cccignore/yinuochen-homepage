@@ -5,7 +5,7 @@
     <figure class="play">
         {% if robot %}
         <div class="arm" data-robot="{{ paper.robot }}" data-figure="{{ paper.cover | relative_url }}" data-alt="Figure from {{ paper.title | escape }}"><canvas aria-label="{{ robot.label }}"></canvas></div>
-        <figcaption>{{ robot.note }}</figcaption>
+        <figcaption>{% if robot.live %}<span data-readout></span>{% endif %}<span>{{ robot.note }}</span></figcaption>
         {% elsif paper.cover %}
         <div class="arm"><img src="{{ paper.cover | relative_url }}" alt="Figure from {{ paper.title | escape }}" loading="lazy"></div>
         {% endif %}

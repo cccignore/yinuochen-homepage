@@ -3,7 +3,7 @@ title:          "Action Response Is Not Factual Direction: A Prospective Audit o
 date:           2026-08-30 00:01:00 +0800
 selected:       true
 status:         Accepted, oral
-robot:          sketch
+robot:          push
 pub:            "IROS 2026 Workshop on Physical World Models for Scaling Embodied AI (PWMS)"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Accepted Workshop Paper</span> <span class="badge badge-pill badge-publication badge-primary">Oral</span>'
 abstract: >-
