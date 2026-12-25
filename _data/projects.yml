@@ -1,6 +1,40 @@
+# The homepage shows the projects with `featured: true`, in this order: title, organization, role, period, summary, and
+# steps if there are any. The other fields are only used by projects.html, which is not published.
+- title: Agentic Robotic Systems
+  slug: physical-intelligence
+  featured: true
+  organization: PAIRS Lab, HKUST(GZ)
+  role: Research Assistant
+  period: May 2026 – Present
+  summary: >-
+    Research on navigation, long-horizon mobile manipulation, and agents that
+    operate robot arms, with a focus on how the model, the system around it, and
+    execution feedback each shape what the robot can do.
+  highlights:
+    - Developing cooperative task suites and evaluation protocols for contact-rich manipulation.
+    - Studying continual learning and reliable long-horizon coordination under partial observability.
+  tags: [Physical Intelligence, Multi-Robot Systems, Continual Learning]
+
+- title: Trustworthy Data Analyst Agent
+  slug: data-analyst-agent
+  featured: true
+  organization: ByteDance Lark AI Product Innovation Competition
+  role: Core Member
+  period: 2026
+  cover: /assets/images/projects/data-analyst-agent.png
+  summary: >-
+    An agent that answers business questions by writing SQL, and shows the
+    evidence behind each answer and every repair it made.
+  steps: [Question, Find tables, Write SQL, Safety check, Run, Repair, Evidence]
+  highlights:
+    - Designed a ReAct pipeline covering intent parsing, metadata retrieval, SQL generation, safety checks, sandbox execution, and auto-repair.
+    - Led the metadata-first strategy, SQL risk scoring, and Evidence Pack module.
+    - Reached 89% execution success after repair and intercepted 93% of high-risk or invalid requests in offline evaluation.
+  tags: [ReAct, NL2SQL, Agent Safety, SQL, Enterprise AI]
+
 - title: AI Short Drama Production Platform
   slug: ai-short-drama
-  featured: true
+  featured: false
   organization: HKUST(GZ) PhD Startup Team
   role: Algorithm & Application Development
   period: Apr. 2026 - Present
@@ -13,38 +47,6 @@
     - Added deterministic episode slicing, crash-recovery journaling, classified retries, and structured reference binding for cross-shot consistency.
     - Produced 500+ video clips and reduced time-to-first-cut from days to about 30 minutes per episode.
   tags: [AI Agents, Multimodal Generation, Next.js, TypeScript, Prisma]
-
-- title: Trustworthy Data Analyst Agent
-  slug: data-analyst-agent
-  featured: true
-  organization: ByteDance Lark AI Product Innovation Competition
-  role: Core Member
-  period: 2026
-  cover: /assets/images/projects/data-analyst-agent.png
-  summary: >-
-    An auditable NL2SQL agent for enterprise data warehouses, designed to expose
-    evidence, uncertainty, safety checks, and repair traces instead of returning
-    opaque answers.
-  highlights:
-    - Designed a ReAct pipeline covering intent parsing, metadata retrieval, SQL generation, safety checks, sandbox execution, and auto-repair.
-    - Led the metadata-first strategy, SQL risk scoring, and Evidence Pack module.
-    - Reached 89% execution success after repair and intercepted 93% of high-risk or invalid requests in offline evaluation.
-  tags: [ReAct, NL2SQL, Agent Safety, SQL, Enterprise AI]
-
-- title: Physical Intelligent Systems
-  slug: physical-intelligence
-  featured: false
-  organization: HKUST(GZ)
-  role: Research Assistant
-  period: 2026 - Present
-  summary: >-
-    Research on multi-arm collaboration and long-horizon mobile manipulation,
-    including task allocation, motion synchronization, continual adaptation,
-    and recovery from coordination failures.
-  highlights:
-    - Developing cooperative task suites and evaluation protocols for contact-rich manipulation.
-    - Studying continual learning and reliable long-horizon coordination under partial observability.
-  tags: [Physical Intelligence, Multi-Robot Systems, Continual Learning]
 
 - title: Multimodal Emotion Understanding
   slug: multimodal-emotion

@@ -1,42 +1,104 @@
 ---
-layout: default
+layout: home
 title: Home
-navbar_title: Home
 ---
+{%- assign me = site.data.profile -%}
+{%- assign show = site.data.display.homepage -%}
+<header class="bar"><nav class="wrap" aria-label="Sections">
+    <a class="bar-name" href="#top">{{ me.primary_name }}</a>
+    <ul>
+        {%- if show.show_selected_publications %}<li><a href="#publications">Publications</a></li>{% endif -%}
+        {%- if show.show_projects %}<li><a href="#projects">Projects</a></li>{% endif -%}
+        {%- if show.show_experience %}<li><a href="#experience">Experience</a></li>{% endif -%}
+        {%- if show.show_skills %}<li><a href="#skills">Skills</a></li>{% endif -%}
+    </ul>
+</nav></header>
 
-{% include widgets/profile_card.html %}
+<main class="wrap" id="top">
+    <section>
+        <div class="hero">
+            <img class="portrait" src="{{ me.portrait_url | relative_url }}" alt="{{ me.primary_name }}" width="176" height="235" fetchpriority="high">
+            <div>
+                <h1>{{ me.primary_name }} <span lang="zh">{{ me.secondary_name }}</span></h1>
+                <p class="roles">{% for position in me.positions %}{{ position.name }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+                <div class="bio">{{ me.short_bio }}</div>
+                <p class="reach"><a href="mailto:{{ me.email }}">{{ me.email }}</a><a href="https://github.com/{{ me.github }}" target="_blank" rel="noopener">GitHub</a></p>
+            </div>
+        </div>
+        <div class="ledge ledge-hero">
+            <div class="dog" data-robot="go1" data-ppm="136"><canvas aria-label="{{ site.data.robots.go1.label }}"></canvas></div>
+        </div>
+        <p class="under small soft hero-note">{{ site.data.robots.go1.note }}</p>
+    </section>
 
-{% if site.data.profile.github %}
-    {% include widgets/github_contributions.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_experience %}
-    {% include widgets/experience_card.html %}
-{% endif %}
-
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-book-open"></i> Selected Publications'
-        hide_view_all=true
-    %}
-{% endif %}
-
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+    {% if show.show_selected_publications %}
+    <section class="section" id="publications">
+        <div class="ledge"><h2>Publications</h2></div>
+        {% assign papers = site.publications | where: "selected", true | sort: "date" | reverse %}
+        {% for paper in papers %}{% include home/paper.html paper=paper %}{% endfor %}
+    </section>
     {% endif %}
-{% endif %}
 
-{% if site.data.display.homepage.show_projects %}
-    {% include widgets/project_card.html projects=site.data.projects limit=site.data.display.homepage.num_projects featured_only=true %}
-{% endif %}
+    {% if show.show_projects %}
+    <section class="section" id="projects">
+        <div class="ledge"><h2>Projects</h2></div>
+        <div class="pair">
+            {% assign projects = site.data.projects | where: "featured", true %}
+            {% for project in projects %}
+            <article class="project">
+                <h3>{{ project.title }}</h3>
+                <p class="meta small soft">{{ project.organization }}<br>{{ project.role }}, {{ project.period }}</p>
+                <p class="small">{{ project.summary }}</p>
+                {% if project.steps %}<ol class="flow" aria-label="How it works">{% for step in project.steps %}<li style="--i:{{ forloop.index0 }}">{{ step }}</li>{% endfor %}</ol>{% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
 
-{% if site.data.display.homepage.show_skills %}
-    {% include widgets/skills_card.html %}
-{% endif %}
+    {% if show.show_experience %}
+    <section class="section" id="experience">
+        <div class="ledge"><h2>Experience</h2></div>
+        <dl class="rows">
+            <dt>Work</dt>
+            <dd>{% for item in me.experience %}{% include home/job.html item=item %}{% endfor %}</dd>
+            <dt>Education</dt>
+            <dd>{% for item in me.education %}{% include home/job.html item=item %}{% endfor %}</dd>
+            <dt>Honors</dt>
+            <dd><ul class="honors small">
+                {% for award in me.awards %}<li>{{ award.name | escape }}<span class="date">{{ award.date }}</span></li>
+                {% endfor %}
+            </ul></dd>
+        </dl>
+    </section>
+    {% endif %}
 
-{% include widgets/miscellaneous_card.html %}
+    {% if show.show_skills %}
+    <section class="section" id="skills">
+        <div class="ledge"><h2>Skills</h2></div>
+        <dl class="rows plain">
+            {% for group in site.data.skills %}<dt>{{ group.category | escape }}</dt><dd>{{ group.items | join: ", " }}</dd>
+            {% endfor %}
+        </dl>
+    </section>
+    {% endif %}
+
+    {% if site.data.github_contributions %}
+    {% assign code = site.data.github_contributions %}
+    <section class="section" id="code">
+        <div class="ledge"><h2>Code</h2></div>
+        <div class="calendar">
+            <p class="small soft">{{ code.total_commits }} commits on <br>{{ code.active_days }} days, updated <br>{{ code.fetched_at | date: "%b %-d, %Y" }}</p>
+            <img src="{{ '/assets/images/github-contributions.svg' | relative_url }}" alt="Calendar of commits over the last months" width="370" height="96" loading="lazy">
+        </div>
+    </section>
+    {% endif %}
+
+    <footer class="foot">
+        <div class="ledge"></div>
+        <div class="foot-text small soft">
+            <p>The robots are simulated live in your browser with MuJoCo. Push one over and it gets up. <a href="{{ '/assets/robots/THIRD_PARTY.txt' | relative_url }}">Credits</a></p>
+            <p>&copy; {{ "now" | date: "%Y" }} {{ me.primary_name }}</p>
+        </div>
+    </footer>
+</main>

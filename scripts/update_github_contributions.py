@@ -20,11 +20,12 @@ from urllib.request import Request, urlopen
 DISPLAY_MONTHS = 8
 CELL_SIZE = 10
 CELL_STEP = 12
-GRID_LEFT = 27
-GRID_TOP = 20
-RIGHT_PADDING = 2
-PALETTE = ["#eef2f7", "#dcecff", "#9fc5f1", "#5b96da", "#1468b7"]
-TEXT_COLOR = "#6c757d"
+GRID_LEFT = 0
+GRID_TOP = 14
+RIGHT_PADDING = 0
+HEIGHT = GRID_TOP + 7 * CELL_STEP - (CELL_STEP - CELL_SIZE)
+PALETTE = ["#e2e5e8", "#bcc3ca", "#858e98", "#454d56", "#c2410c"]
+TEXT_COLOR = "#59616a"
 
 
 def first_visible_month(today: date) -> date:
@@ -151,7 +152,7 @@ def render_svg(counts: Counter[date], period_start: date, period_end: date) -> s
         '<?xml version="1.0" standalone="no"?>',
         (
             '<svg version="1.1" xmlns="http://www.w3.org/2000/svg" '
-            f'width="{width}" height="104" viewBox="0 0 {width} 104">'
+            f'width="{width}" height="{HEIGHT}" viewBox="0 0 {width} {HEIGHT}">'
         ),
     ]
 
@@ -164,7 +165,7 @@ def render_svg(counts: Counter[date], period_start: date, period_end: date) -> s
         count = counts.get(current, 0) if period_start <= current <= period_end else 0
         level = activity_level(count, positive_counts)
         elements.append(
-            f'<rect rx="2" ry="2" style="fill:{PALETTE[level]};shape-rendering:crispedges;" '
+            f'<rect style="fill:{PALETTE[level]};shape-rendering:crispedges;" '
             f'data-count="{count}" data-date="{current.isoformat()}" '
             f'x="{x}" y="{y}" width="{CELL_SIZE}" height="{CELL_SIZE}"><title>'
             f'{escape(current.isoformat())}: {count} commit{"s" if count != 1 else ""}'
@@ -172,22 +173,16 @@ def render_svg(counts: Counter[date], period_start: date, period_end: date) -> s
         )
         current += timedelta(days=1)
 
-    for label, weekday in (("Mon", 1), ("Wed", 3), ("Fri", 5)):
-        y = GRID_TOP + weekday * CELL_STEP + 8
-        elements.append(
-            f'<text style="fill:{TEXT_COLOR};font-family:-apple-system,BlinkMacSystemFont,'
-            f'\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:9px;" x="0" y="{y}">{label}</text>'
-        )
-
     cursor = date(period_start.year, period_start.month, 1)
     while cursor <= period_end:
         week = max(0, (cursor - calendar_start).days // 7)
         x = GRID_LEFT + week * CELL_STEP
-        elements.append(
-            f'<text style="fill:{TEXT_COLOR};font-family:-apple-system,BlinkMacSystemFont,'
-            f'\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:10px;" x="{x}" y="10">'
-            f"{cursor.strftime('%b')}</text>"
-        )
+        if x + 2 * CELL_STEP <= width:  # no room for a label over the last column
+            elements.append(
+                f'<text style="fill:{TEXT_COLOR};font-family:-apple-system,BlinkMacSystemFont,'
+                f'\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:8.6px;" x="{x}" y="8">'
+                f"{cursor.strftime('%b')}</text>"
+            )
         next_month = cursor.month % 12 + 1
         next_year = cursor.year + (1 if cursor.month == 12 else 0)
         cursor = date(next_year, next_month, 1)

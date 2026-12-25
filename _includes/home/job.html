@@ -1,0 +1,8 @@
+{%- assign item = include.item -%}
+<div class="job">
+    <img src="{{ item.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
+    <div><h4>{{ item.name }} <span class="date">{{ item.date }}</span></h4><p class="small">{{ item.position | escape }}</p><p class="small soft">{{ item.dept | escape }}</p></div>
+    {%- if item.robot %}
+    <div class="{{ item.robot }}" data-robot="{{ item.robot }}" data-ppm="76"><canvas aria-label="{{ site.data.robots[item.robot].label }}"></canvas></div>
+    {%- endif %}
+</div>

@@ -1,0 +1,16 @@
+# The simulated robots on the homepage. Files are in assets/robots; the source is the separate franka-playground project.
+# A paper picks one with `robot: sort` or `robot: sketch` in its front matter; without it the paper's cover image is shown.
+go1:
+  label: A simulated robot dog. Click next to it to throw it a ball.
+  note: <span class="click">Click</span><span class="tap">Tap</span> next to the dog to throw it a ball.
+
+g1:
+  label: A simulated humanoid robot. Click it and it waves, or push it over and it gets up.
+
+sort:
+  label: A simulated robot arm sorting coloured blocks. Drag a block, or click the table to scatter them.
+  note: Drag a block, or <span class="click">click</span><span class="tap">tap</span> to scatter them.
+
+sketch:
+  label: A simulated robot arm that draws on the table and follows your pointer.
+  note: Move over the table and it draws with you.

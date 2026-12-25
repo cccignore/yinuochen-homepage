@@ -2,12 +2,18 @@ primary_name: "Yinuo Chen"
 secondary_name: "陈一诺"
 navbar_name: "Yinuo Chen"
 
+# One sentence for search results, and a short one for link previews.
+description: "Yinuo Chen works on embodied AI and agentic robotics."
+tagline: "Embodied AI and agentic robotics."
+
 positions:
-  - logo: /assets/images/badges/SCUT.png
-    name: Undergraduate at South China University of Technology
   - logo: /assets/images/badges/HKUST.webp
-    name: Research Assistant at HKUST(GZ)
-  - name: AI Agents, Multimodal Intelligence & Embodied AI
+    name: >-
+      Research Assistant, <a href="https://toytiny.github.io/group/" target="_blank" rel="noopener">PAIRS Lab</a>
+      at <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener">HKUST(GZ)</a>
+  - logo: /assets/images/badges/SCUT.png
+    name: >-
+      Undergraduate, <a href="https://www.scut.edu.cn/en/" target="_blank" rel="noopener">South China University of Technology</a>
 
 email: "yinuochen13@gmail.com"
 github: cccignore
@@ -16,48 +22,52 @@ github: cccignore
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    I am an undergraduate at South China University of Technology, majoring in
-    Big Data Management and Application with a minor in Computer Science.
+    My research is in embodied AI, mainly agents that control robot arms. I want
+    to understand how models, tools, memory, and execution feedback together make
+    a robot reliable, and when a skill learned on one task can be reused on another.
   </p>
   <p>
-    My interests lie at the intersection of trustworthy AI agents, multimodal
-    intelligence, and embodied systems. I build end-to-end systems that turn
-    language and multimodal models into controllable, traceable workflows -
-    spanning creative generation, enterprise data analysis, AI safety
-    evaluation, and robot learning in simulation.
+    Two of my papers have been accepted at
+    <a href="https://2026.ieee-iros.org/" target="_blank" rel="noopener">IROS 2026</a> workshops.
+    <a href="https://openreview.net/forum?id=ssQpL5dsv6" target="_blank" rel="noopener">ActionProbe</a>
+    tests whether a robot video world model's response to actions matches what
+    really happens, and
+    <a href="https://openreview.net/forum?id=QIch6pZDo8" target="_blank" rel="noopener">The Computational Handoff</a>
+    checks whether a robot policy can be reset cleanly between tasks. I also build
+    AI applications, including AI video production at ByFusion.
   </p>
 
-portrait_url: /assets/images/photos/yinuo-chen-portrait.png
+portrait_url: /assets/images/photos/yinuo-chen-portrait.jpg
 portrait_caption: Yinuo Chen
 
 education:
   - name: South China University of Technology
     logo: /assets/images/badges/SCUT.png
-    position: >-
-      B.M. in Big Data Management and Application<br/>
-      Minor in Computer Science
-    date: Sep. 2023 - Jul. 2027
+    dept: Big Data Management & Applications
+    position: Bachelor of Management
+    date: Sep. 2023 – Jul. 2027
 
 experience:
   - name: HKUST(GZ)
     logo: /assets/images/badges/HKUST.webp
     dept: Embodied Intelligence & Physical Intelligent Systems
     position: Research Assistant
-    date: 2026 - Present
+    date: May 2026 – Present
+    robot: g1 # stands on this line, see robots.yml
   - name: ByFusion
     logo: /assets/images/badges/byfusion-lucky.jpg
     dept: AI Short Drama Production
     position: AI Application Development Intern
-    date: Apr. 2026 - Present
+    date: Apr. 2026 – Present
   - name: AiCoin
     logo: /assets/images/badges/aicoin.png
-    dept: Cryptocurrency Quantitative Trading
-    position: Quantitative Development Intern
-    date: 2025 - 2026
+    dept: LLM Applications & Information Services
+    position: AI Application Development Intern
+    date: Oct. 2025 – Apr. 2026
 
 awards:
-  - name: Honourable Mention, Mathematical Contest in Modeling
-    date: 2025 & 2026
+  - name: Honorable Mention, ICM (2025) & MCM (2026)
+    date: 2025, 2026
   - name: Third Prize (Guangdong), Contemporary Undergraduate Mathematical Contest in Modeling
     date: 2024
   - name: University Scholarship & Merit Student

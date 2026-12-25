@@ -1,0 +1,19 @@
+{%- assign paper = include.paper -%}
+{%- assign robot = site.data.robots[paper.robot] -%}
+{%- assign main_link = paper.links.OpenReview | default: paper.links.Paper -%}
+<article class="paper">
+    <figure class="play">
+        {% if robot %}
+        <div class="arm" data-robot="{{ paper.robot }}" data-figure="{{ paper.cover | relative_url }}" data-alt="Figure from {{ paper.title | escape }}"><canvas aria-label="{{ robot.label }}"></canvas></div>
+        <figcaption>{{ robot.note }}</figcaption>
+        {% elsif paper.cover %}
+        <div class="arm"><img src="{{ paper.cover | relative_url }}" alt="Figure from {{ paper.title | escape }}" loading="lazy"></div>
+        {% endif %}
+    </figure>
+    <div>
+        <h3><a href="{{ main_link }}" target="_blank" rel="noopener">{{ paper.title | replace: ": A ", ": A&nbsp;" | replace: "-", "-&#8288;" }}</a></h3>
+        <p class="venue small">{{ paper.authors | join: ", " }}<br>{{ paper.pub | escape }}<br><b>{{ paper.status }}</b></p>
+        <p class="abstract small soft">{{ paper.abstract }}</p>
+        <p class="links small">{% for link in paper.links %}<a href="{{ link[1] }}" target="_blank" rel="noopener">{{ link[0] }}</a>{% endfor %}</p>
+    </div>
+</article>

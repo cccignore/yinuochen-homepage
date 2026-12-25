@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.data.profile.primary_name }}</title>
+    <meta name="description" content="{{ site.data.profile.description }}">
+    <meta property="og:title" content="{{ site.data.profile.primary_name }}">
+    <meta property="og:description" content="{{ site.data.profile.tagline }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/images/social-card.png' | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f4f5f6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&text={{ site.data.profile.secondary_name | url_encode }}&display=swap">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <link rel="modulepreload" href="{{ '/assets/robots/robots.js' | relative_url }}">
+</head>
+<body>
+{{ content }}
+<script type="module" src="{{ '/assets/js/home.js' | relative_url }}"></script>
+</body>
+</html>
